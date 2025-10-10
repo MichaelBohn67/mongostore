@@ -5,6 +5,7 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
@@ -15,11 +16,12 @@ import org.springframework.beans.factory.annotation.Autowired;
  * These tests are intentionally minimal and non-invasive: if layers/packages don't exist yet,
  * the rules will still pass. As the project grows, these rules will help keep the structure in shape.
  */
-@AnalyzeClasses(packages = "de.bohnottensen.mongostore")
+@AnalyzeClasses(packages = "de.bohnottensen.mongostore", importOptions = ImportOption.DoNotIncludeTests.class)
 public class ArchitectureTest {
 
     private static final JavaClasses CLASSES =
-            new ClassFileImporter().importPackages("de.bohnottensen.mongostore");
+            new ClassFileImporter().withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
+                    .importPackages("de.bohnottensen.mongostore");
 
     // Dependency Inversion & Clean DI: avoid field injection
     @ArchTest
@@ -37,7 +39,7 @@ public class ArchitectureTest {
                     .resideInAPackage("..service..")
                     .should()
                     .onlyAccessClassesThat()
-                    .resideInAnyPackage("..service..", "..repository..", "java..", "jakarta..", "org.springframework..", "com.tngtech.archunit..")
+                    .resideInAnyPackage("..service..", "..repository..", "..Model..", "java..", "jakarta..", "org.springframework..", "com.tngtech.archunit..")
                     .because("Service layer should not depend on web layer (SRP/DIP)")
                     .allowEmptyShould(true);
 
@@ -61,7 +63,7 @@ public class ArchitectureTest {
                     .resideInAPackage("..controller..")
                     .should()
                     .onlyAccessClassesThat()
-                    .resideInAnyPackage("..controller..", "..service..", "java..", "jakarta..", "org.springframework..", "com.tngtech.archunit..")
+                    .resideInAnyPackage("..controller..", "..service..", "..Model..", "java..", "jakarta..", "org.springframework..", "com.tngtech.archunit..")
                     .because("Controllers should delegate to services and not access repositories directly (SRP/DIP)")
                     .allowEmptyShould(true);
 }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Books</title>
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; }
+        h1 { margin-bottom: 1rem; }
+        .empty { color: #666; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid #ddd; text-align: left; padding: 0.5rem; }
+        th { background: #f7f7f7; }
+        .pager { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; }
+        .pager a, .pager span { padding: .4rem .6rem; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; color: #333; }
+        .pager .active { background: #333; color: #fff; border-color: #333; }
+        .pager .disabled { color: #aaa; border-color: #eee; pointer-events: none; }
+        tr.rowlink { cursor: pointer; }
+        tr.rowlink:hover { background: #f0f6ff; }
+    </style>
+</head>
+<body>
+<h1>Books</h1>
+<div class="actions" style="margin-bottom: 1rem; display: flex; gap: .5rem; align-items: center;">
+    <a href="/books">List</a>
+    <a style="padding: .4rem .6rem; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; background: #333; color: #fff;" href="/books/new">Add Book</a>
+</div>
+
+<div th:if="${#lists.isEmpty(books)}" class="empty">No books found.</div>
+
+<table th:if="${!#lists.isEmpty(books)}">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>ISBN</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b : ${books}"
+        class="rowlink"
+        th:onclick="|window.location='@{/books/{isbn}(isbn=${b.isbn})}'|">
+        <td th:text="${b.title}">Title</td>
+        <td th:text="${b.author}">Author</td>
+        <td th:text="${#numbers.formatDecimal(b.price, 1, 'POINT', 2, 'POINT')}">0.00</td>
+        <td th:text="${b.stock}">0</td>
+        <td th:text="${b.isbn}">ISBN</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="pager" th:if="${totalPages > 1}">
+    <a th:classappend="${hasPrevious} ? '' : ' disabled'"
+       th:href="@{/books(page=${currentPage - 1})}">Prev</a>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+          th:classappend="${i == currentPage} ? ' active' : ''"
+          th:text="${i + 1}">
+    </span>
+
+    <a th:classappend="${hasNext} ? '' : ' disabled'"
+       th:href="@{/books(page=${currentPage + 1})}">Next</a>
+
+    <span>Page <span th:text="${currentPage + 1}">1</span> of <span th:text="${totalPages}">1</span></span>
+</div>
+
+</body>
+</html>
