@@ -15,7 +15,7 @@ Java/Spring-spezifisch
 - Java 21, Google Java Format (über Spotless erzwungen).
 - Constructor Injection (kein @Autowired an Feldern). Services sind @Service, Datenzugriff @Repository.
 - @Transactional nur auf Service-Ebene; Repositories bleiben schlank.
-- DTOs/Requests als record, Entities ohne Lombok wenn möglich. Keine Reflection-Spielereien.
+- DTOs/Requests als record, Entities mit Lombok wenn möglich. Keine Reflection-Spielereien.
 - Logging über slf4j; keine System.out. Logge Ereignisse, nicht Implementationdetails.
 - Validierung mit jakarta.validation (@Valid, @NotNull, …) an Controller-Grenzen.
 

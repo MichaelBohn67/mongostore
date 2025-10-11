@@ -2,6 +2,7 @@ package de.bohnottensen.mongostore.repositorytest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.bohnottensen.mongostore.Model.Author;
 import de.bohnottensen.mongostore.Model.Book;
 import de.bohnottensen.mongostore.repository.BookRepository;
 import java.util.Optional;
@@ -38,8 +39,8 @@ class BookRepositoryTest {
     @BeforeEach
     void setUp() {
         repository.deleteAll();
-        book1 = new Book("Clean Code", "Robert C. Martin", 42.0, 10, "9780132350884", "Craftsmanship");
-        book2 = new Book("Effective Java", "Joshua Bloch", 55.0, 7, "9780134685991", "Best practices");
+        book1 = new Book("Clean Code", new Author(null, "Robert C. Martin", null), 42.0, 10, "9780132350884", "Craftsmanship");
+        book2 = new Book("Effective Java", new Author(null, "Joshua Bloch", null), 55.0, 7, "9780134685991", "Best practices");
     }
 
     @Test
@@ -62,7 +63,7 @@ class BookRepositoryTest {
         repository.save(book2);
 
         assertThat(repository.findByTitle("Effective Java")).isPresent();
-        assertThat(repository.findByAuthor("Robert C. Martin")).isPresent();
+        assertThat(repository.findByAuthor_Name("Robert C. Martin")).isPresent();
         assertThat(repository.findByDescription("Best practices")).isPresent();
     }
 

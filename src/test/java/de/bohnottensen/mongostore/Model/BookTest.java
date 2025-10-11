@@ -17,7 +17,7 @@ class BookTest {
         // No-arg + setters
         Book b1 = new Book();
         b1.setTitle("Clean Code");
-        b1.setAuthor("Robert C. Martin");
+        b1.setAuthor(new Author(null, "Robert C. Martin", null));
         b1.setPrice(42.0);
         b1.setStock(10);
         b1.setIsbn("9780132350884");
@@ -25,7 +25,7 @@ class BookTest {
 
         assertAll(
                 () -> assertEquals("Clean Code", b1.getTitle()),
-                () -> assertEquals("Robert C. Martin", b1.getAuthor()),
+                () -> assertEquals("Robert C. Martin", b1.getAuthor().getName()),
                 () -> assertEquals(42.0, b1.getPrice()),
                 () -> assertEquals(10, b1.getStock()),
                 () -> assertEquals("9780132350884", b1.getIsbn()),
@@ -33,10 +33,10 @@ class BookTest {
         );
 
         // All-args
-        Book b2 = new Book("Clean Architecture", "Robert C. Martin", 39.9, 5, "9780134494166", "A guide to software architecture");
+        Book b2 = new Book("Clean Architecture", new Author(null, "Robert C. Martin", null), 39.9, 5, "9780134494166", "A guide to software architecture");
         assertAll(
                 () -> assertEquals("Clean Architecture", b2.getTitle()),
-                () -> assertEquals("Robert C. Martin", b2.getAuthor()),
+                () -> assertEquals("Robert C. Martin", b2.getAuthor().getName()),
                 () -> assertEquals(39.9, b2.getPrice()),
                 () -> assertEquals(5, b2.getStock()),
                 () -> assertEquals("9780134494166", b2.getIsbn()),
@@ -47,9 +47,9 @@ class BookTest {
     @Test
     @DisplayName("Lombok-generated equals/hashCode/toString basic behavior")
     void lombokBasics() {
-        Book a = new Book("T1", "A1", 10.0, 1, "ISBN1", "desc");
-        Book b = new Book("T1", "A1", 10.0, 1, "ISBN1", "desc");
-        Book c = new Book("T2", "A2", 12.0, 2, "ISBN2", "desc2");
+        Book a = new Book("T1", new Author(null, "A1", null), 10.0, 1, "ISBN1", "desc");
+        Book b = new Book("T1", new Author(null, "A1", null), 10.0, 1, "ISBN1", "desc");
+        Book c = new Book("T2", new Author(null, "A2", null), 12.0, 2, "ISBN2", "desc2");
 
         assertAll(
                 () -> assertEquals(a, b, "Objects with same state should be equal"),

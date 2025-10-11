@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 public interface BookRepository extends MongoRepository<Book, String> {
     Optional<Book> findByIsbn(String isbn);
     Optional<Book> findByTitle(String title);
-    Optional<Book> findByAuthor(String author);
+    Optional<Book> findByAuthor_Name(String name);
     Optional<Book> findByDescription(String description);
 
 }

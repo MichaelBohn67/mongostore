@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import de.bohnottensen.mongostore.Model.Author;
 import de.bohnottensen.mongostore.Model.Book;
 import de.bohnottensen.mongostore.service.BookQueryService;
 import java.util.List;
@@ -50,8 +51,8 @@ class BookControllerTest {
     @DisplayName("GET /books returns list view with paging model attributes")
     void getBooksList() throws Exception {
         List<Book> content = List.of(
-                new Book("Title 1", "Author 1", 10.0, 1, "ISBN-1", "desc"),
-                new Book("Title 2", "Author 2", 12.5, 2, "ISBN-2", "desc2"));
+                new Book("Title 1", new Author(null, "Author 1", null), 10.0, 1, "ISBN-1", "desc"),
+                new Book("Title 2", new Author(null, "Author 2", null), 12.5, 2, "ISBN-2", "desc2"));
         Page<Book> page = new PageImpl<>(content, PageRequest.of(0, 20), 2);
         given(bookQueryService.listBooks(any(Pageable.class))).willReturn(page);
 
@@ -66,7 +67,7 @@ class BookControllerTest {
     @Test
     @DisplayName("GET /books/{isbn} shows book view when found, otherwise redirects")
     void getBookView() throws Exception {
-        Book b = new Book("Title 1", "Author 1", 10.0, 1, "ISBN-1", "desc");
+        Book b = new Book("Title 1", new Author(null, "Author 1", null), 10.0, 1, "ISBN-1", "desc");
         given(bookQueryService.getBook("ISBN-1")).willReturn(Optional.of(b));
 
         mockMvc.perform(get("/books/ISBN-1"))
@@ -95,24 +96,24 @@ class BookControllerTest {
         mockMvc.perform(post("/books")
                         .param("isbn", "")
                         .param("title", "")
-                        .param("author", "")
+                        .param("author.name", "")
                         .param("price", "-1")
                         .param("stock", "-5"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("books/form"))
-                .andExpect(model().attributeHasFieldErrors("book", "isbn", "title", "author", "price", "stock"));
+                .andExpect(model().attributeHasFieldErrors("book", "isbn", "title", "author.name", "price", "stock"));
     }
 
     @Test
     @DisplayName("POST /books creates and redirects to view when valid")
     void createBookSuccess() throws Exception {
-        Book saved = new Book("Title 1", "Author 1", 10.0, 1, "ISBN-1", "desc");
+        Book saved = new Book("Title 1", new Author(null, "Author 1", null), 10.0, 1, "ISBN-1", "desc");
         given(bookQueryService.save(any(Book.class))).willReturn(saved);
 
         mockMvc.perform(post("/books")
                         .param("isbn", "ISBN-1")
                         .param("title", "Title 1")
-                        .param("author", "Author 1")
+                        .param("author.name", "Author 1")
                         .param("price", "10.00")
                         .param("stock", "1")
                         .param("description", "desc"))
@@ -125,7 +126,7 @@ class BookControllerTest {
     @Test
     @DisplayName("GET /books/{isbn}/edit shows form when book exists")
     void editForm() throws Exception {
-        Book b = new Book("Title 1", "Author 1", 10.0, 1, "ISBN-1", "desc");
+        Book b = new Book("Title 1", new Author(null, "Author 1", null), 10.0, 1, "ISBN-1", "desc");
         given(bookQueryService.getBook("ISBN-1")).willReturn(Optional.of(b));
 
         mockMvc.perform(get("/books/ISBN-1/edit"))
@@ -137,13 +138,13 @@ class BookControllerTest {
     @Test
     @DisplayName("POST /books/{isbn} validates and saves edits")
     void saveEdit() throws Exception {
-        Book saved = new Book("Title 1", "Author 1", 10.0, 1, "ISBN-1", "desc");
+        Book saved = new Book("Title 1", new Author(null, "Author 1", null), 10.0, 1, "ISBN-1", "desc");
         given(bookQueryService.save(any(Book.class))).willReturn(saved);
 
         mockMvc.perform(post("/books/ISBN-1")
                         .param("isbn", "ISBN-1")
                         .param("title", "Title 1")
-                        .param("author", "Author 1")
+                        .param("author.name", "Author 1")
                         .param("price", "10.00")
                         .param("stock", "1"))
                 .andExpect(status().is3xxRedirection())
@@ -158,11 +159,11 @@ class BookControllerTest {
         mockMvc.perform(post("/books/ISBN-1")
                         .param("isbn", "ISBN-1")
                         .param("title", "") // invalid
-                        .param("author", "") // invalid
+                        .param("author.name", "") // invalid
                         .param("price", "-1") // invalid
                         .param("stock", "-2")) // invalid
                 .andExpect(status().isOk())
                 .andExpect(view().name("books/form"))
-                .andExpect(model().attributeHasFieldErrors("book", "title", "author", "price", "stock"));
+                .andExpect(model().attributeHasFieldErrors("book", "title", "author.name", "price", "stock"));
     }
 }

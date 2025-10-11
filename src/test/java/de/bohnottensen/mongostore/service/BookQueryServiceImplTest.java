@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.bohnottensen.mongostore.Model.Author;
 import de.bohnottensen.mongostore.Model.Book;
 import de.bohnottensen.mongostore.repository.BookRepository;
 import de.bohnottensen.mongostore.service.impl.BookQueryServiceImpl;
@@ -43,7 +44,8 @@ class BookQueryServiceImplTest {
     @Test
     @DisplayName("save delegates to repository.save(book)")
     void saveDelegation() {
-        Book b = new Book("T", "A", 1.0, 1, "I", "D");
+        Author a = new Author(null, "A", null);
+        Book b = new Book("T", a, 1.0, 1, "I", "D");
         when(repository.save(b)).thenReturn(b);
         assertThat(service.save(b)).isSameAs(b);
         verify(repository).save(b);

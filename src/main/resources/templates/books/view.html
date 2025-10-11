@@ -17,7 +17,7 @@
 <h1 th:text="${book.title}">Book Title</h1>
 <p class="meta">ISBN: <span th:text="${book.isbn}">ISBN</span></p>
 
-<div class="field"><strong>Author:</strong> <span th:text="${book.author}">Author</span></div>
+<div class="field"><strong>Author:</strong> <span th:text="${book.author.name}">Author</span></div>
 <div class="field"><strong>Price:</strong> <span th:text="${#numbers.formatDecimal(book.price, 1, 'POINT', 2, 'POINT')}">0.00</span></div>
 <div class="field"><strong>Stock:</strong> <span th:text="${book.stock}">0</span></div>
 <div class="field"><strong>Description:</strong> <span th:text="${book.description}">desc</span></div>

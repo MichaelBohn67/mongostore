@@ -43,7 +43,7 @@
         class="rowlink"
         th:onclick="|window.location='@{/books/{isbn}(isbn=${b.isbn})}'|">
         <td th:text="${b.title}">Title</td>
-        <td th:text="${b.author}">Author</td>
+        <td th:text="${b.author.name}">Author</td>
         <td th:text="${#numbers.formatDecimal(b.price, 1, 'POINT', 2, 'POINT')}">0.00</td>
         <td th:text="${b.stock}">0</td>
         <td th:text="${b.isbn}">ISBN</td>

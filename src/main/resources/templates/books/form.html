@@ -34,8 +34,8 @@
     </div>
     <div class="field">
         <label>Author</label>
-        <input th:field="*{author}" required />
-        <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Author error</div>
+        <input th:field="*{author.name}" required />
+        <div class="error" th:if="${#fields.hasErrors('author.name')}" th:errors="*{author.name}">Author error</div>
     </div>
     <div class="field">
         <label>Price</label>
@@ -71,8 +71,8 @@
     </div>
     <div class="field">
         <label>Author</label>
-        <input th:field="*{author}" required />
-        <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Author error</div>
+        <input th:field="*{author.name}" required />
+        <div class="error" th:if="${#fields.hasErrors('author.name')}" th:errors="*{author.name}">Author error</div>
     </div>
     <div class="field">
         <label>Price</label>

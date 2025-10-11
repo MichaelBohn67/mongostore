@@ -1,11 +1,13 @@
 package de.bohnottensen.mongostore.Model;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
@@ -16,8 +18,9 @@ public class Book {
     @NotBlank(message = "Title is required")
     private String title;
 
-    @NotBlank(message = "Author is required")
-    private String author;
+    @NotNull(message = "Author is required")
+    @DBRef
+    private Author author;
 
     @PositiveOrZero(message = "Price must be zero or positive")
     private double price;
