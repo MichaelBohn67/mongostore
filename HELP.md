@@ -106,3 +106,22 @@ Recommended workflow (TDD):
 3. Refactor while keeping tests green.
 4. Run PIT to ensure tests are strong against mutations.
 
+
+## CI/CD and GitHub configuration
+
+- Continuous Integration is provided via GitHub Actions (see .github/workflows/ci.yml):
+  - Validates Gradle wrapper
+  - Sets up Java 21 (Temurin)
+  - Runs `./gradlew clean build -x pitest` (Spotless check and tests included). PIT is skipped in CI for speed; run locally when needed.
+- Security analysis via CodeQL (see .github/workflows/codeql.yml):
+  - Runs on PRs and weekly schedule.
+- Dependency updates via Dependabot (see .github/dependabot.yml):
+  - Weekly checks for Gradle dependencies and GitHub Actions.
+
+Reproducing CI locally:
+- `./gradlew clean build -x pitest`
+
+Troubleshooting CI failures:
+- Check test reports uploaded as artifacts on the CI run.
+- Run locally with `--stacktrace` for detailed errors: `./gradlew test --stacktrace`.
+- Ensure formatting with `./gradlew spotlessApply`.
